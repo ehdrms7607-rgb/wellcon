@@ -425,3 +425,44 @@
     });
   }, { once: true });
 })();
+
+// Shared company addresses and marks in the site footer.
+(function () {
+  var script = document.currentScript;
+  var base = script && script.src ? script.src : document.baseURI;
+  function applyCompanyFooter() {
+    document.querySelectorAll('footer .footer-cert-row').forEach(function (row) {
+      if (row.classList.contains('wellcon-footer-with-address')) return;
+      var contact = row.querySelector('.footer-contact-info');
+      if (!contact) return;
+      var addresses = document.createElement('address');
+      addresses.className = 'wellcon-footer-addresses';
+      [
+        ['본사', '경기 안양시 동안구 학의로 282 금강펜테리움 B동 1526호'],
+        ['공장', '인천광역시 강화군 강화읍 강화산단로 189']
+      ].forEach(function (entry) {
+        var line = document.createElement('div');
+        var label = document.createElement('strong');
+        var address = document.createElement('span');
+        label.textContent = entry[0];
+        address.textContent = entry[1];
+        line.append(label, address);
+        addresses.appendChild(line);
+      });
+      var marks = document.createElement('div');
+      marks.className = 'wellcon-footer-marks';
+      [['g-pass.png', '조달청 G-PASS'], ['iso-9001.png', 'KSA ISO 9001'], ['venture-enterprise.png', '벤처확인기업']].forEach(function (entry) {
+        var image = document.createElement('img');
+        image.src = new URL('assets/footer/' + entry[0], base).href;
+        image.alt = entry[1];
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        marks.appendChild(image);
+      });
+      row.append(addresses, marks);
+      row.classList.add('wellcon-footer-with-address');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyCompanyFooter);
+  else applyCompanyFooter();
+})();

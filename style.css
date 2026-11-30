@@ -680,3 +680,45 @@ main section.product-list-hero > .container > .breadcrumb,
 main section.product-list-hero > .container > h1 ~ p:not(.eyebrow) {
   display: none !important;
 }
+
+/* Common footer: contact, addresses and certification marks. */
+html body footer .footer-cert-row.wellcon-footer-with-address {
+  display:grid !important;
+  grid-template-columns:minmax(155px,1fr) auto minmax(200px,1fr);
+  align-items:center !important;
+  gap:clamp(12px,2vw,30px) !important;
+}
+html body footer .wellcon-footer-with-address > .footer-contact-info {
+  grid-column:1; grid-row:1;
+  justify-self:start;
+  min-width:0 !important; margin:0 !important; padding-top:0;
+}
+.wellcon-footer-addresses {
+  grid-column:2; grid-row:1; justify-self:center;
+  display:grid; gap:7px; font-size:14px; line-height:1.55;
+  color:#333; font-style:normal;
+}
+.wellcon-footer-addresses > div {display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;}
+.wellcon-footer-addresses span {word-break:keep-all;overflow-wrap:anywhere;}
+.wellcon-footer-marks {
+  grid-column:3; grid-row:1; justify-self:end;
+  display:flex; align-items:center; gap:12px;
+}
+html body footer .wellcon-footer-marks img {
+  display:block;width:52px;height:56px;object-fit:contain;margin:0;
+}
+@media(max-width:800px) {
+  html body footer .footer-cert-row.wellcon-footer-with-address {
+    grid-template-columns:minmax(0,1fr) auto;
+  }
+  .wellcon-footer-addresses {grid-column:1 / -1;grid-row:1;justify-self:start;font-size:13px;}
+  html body footer .wellcon-footer-with-address > .footer-contact-info {grid-row:2;border-top:0;}
+  .wellcon-footer-marks {grid-column:2;grid-row:2;gap:8px;}
+  html body footer .wellcon-footer-marks img {width:39px;height:44px;}
+}
+
+html body footer .wellcon-footer-marks img:last-child { width:68px; }
+@media(max-width:800px) {
+  html body footer .wellcon-footer-marks img {width:32px;height:39px;}
+  html body footer .wellcon-footer-marks img:last-child {width:47px;}
+}
