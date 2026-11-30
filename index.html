@@ -762,6 +762,63 @@ body.home-landing main.concept-b > section.b-hero::before {
   }
 }
 </style>
+<style id="manifesto-photo-effect">
+main.concept-b .b-manifesto{isolation:isolate;background:#15232d!important}
+.b-manifesto .manifesto-photos{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.manifesto-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.2s ease,transform 5s ease-out}
+.manifesto-photos img.active{opacity:1;transform:scale(1)}
+main.concept-b .b-manifesto.home-combined{min-height:92vh}
+.home-combined .manifesto-factory{object-position:center 52%}
+.home-combined.is-factory .b-manifesto-copy{visibility:hidden}
+@media(min-width:851px){.home-combined .b-manifesto-copy{grid-column:2}}
+@media(max-width:850px){.home-combined .manifesto-factory{object-position:94% 52%}}
+.manifesto-photos::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(11,22,33,.50),rgba(11,22,33,.24))}
+.home-combined.is-factory .manifesto-photos::after{background:linear-gradient(to bottom,rgba(0,0,0,.05),rgba(0,0,0,.09) 40%,rgba(0,0,0,.29))}
+.home-combined .factory-message{
+  position:absolute;inset-inline:6%;bottom:clamp(52px,12%,120px);margin:0;
+  color:#fff!important;text-align:center;font-family:"Nanum Brush Script","Noto Sans KR",cursive;
+  font-size:clamp(23px,3.35vw,56px);font-weight:400;line-height:1.18;
+  word-break:keep-all;text-shadow:0 2px 4px #000,0 3px 16px #000b;
+  visibility:hidden;opacity:0;transition:opacity .65s ease,visibility 0s .65s;
+}
+.home-combined.is-factory .factory-message{visibility:visible;opacity:1;transition:opacity .65s ease}
+@media(prefers-reduced-motion:reduce){.home-combined .factory-message{transition:none}}
+.home-combined .factory-message span{display:block;width:fit-content;max-width:100%;margin-inline:auto}
+@media(prefers-reduced-motion:no-preference){
+  body.intro-playing .home-combined.is-factory .factory-message{opacity:0}
+  body:not(.intro-playing) .home-combined.is-factory .factory-message span{
+    animation:manifesto-write .62s ease-out calc(.15s + var(--line) * .48s) both;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce){.manifesto-photos img{transition:none;transform:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Nanum+Brush+Script&amp;display=swap">
+<style id="manifesto-brush-style">
+ .b-manifesto .manifesto-message{opacity:1;transform:translateY(0);transition:opacity .55s ease,transform .55s ease}
+.b-manifesto .manifesto-message.is-swapping{opacity:0;transform:translateY(8px)}
+@media(prefers-reduced-motion:reduce){.b-manifesto .manifesto-message{transition:none}}
+main.concept-b .b-manifesto-copy .manifesto-brush {
+  display:block;
+  font-family:"Nanum Brush Script","Noto Sans KR",sans-serif!important;
+  font-size:clamp(40px,6.5vw,106px); font-weight:400!important;
+  letter-spacing:-.035em; line-height:1.06;
+}
+.manifesto-hanja {
+  display:block; font-family:"Ma Shan Zheng",serif;
+  font-size:1.42em; line-height:1; margin-bottom:.14em;
+}
+.manifesto-slogan {display:block;word-break:keep-all}
+.b-manifesto .manifesto-message{text-shadow:0 2px 12px #000b}
+@media(prefers-reduced-motion:no-preference){
+  .manifesto-message.is-writing .manifesto-hanja{animation:manifesto-write .55s ease-out both}
+  .manifesto-message.is-writing .manifesto-slogan{animation:manifesto-write 1.05s ease-out .28s both}
+  .manifesto-message.is-writing p{animation:manifesto-description .4s ease-out .95s both}
+}
+@keyframes manifesto-write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes manifesto-description{from{opacity:0}to{opacity:1}}
+</style>
 </head>
 <body class="home-landing">
 <div class="intro-video" id="introVideo" aria-label="웰콘 인트로 영상">
@@ -837,38 +894,33 @@ body.home-landing main.concept-b > section.b-hero::before {
 </header>
 
 <main class="concept-b">
-  <section class="b-hero">
-    <div class="b-gridline"></div>
-    <div class="b-hero-inner">
-      <p class="b-kicker reveal">WELLCON · INFRASTRUCTURE / SAFETY / DESIGN</p>
-      <h1 class="reveal">도시의 경계를<br><em>안전으로 설계하다.</em></h1>
-      <div class="b-hero-bottom reveal">
-        <p>교량에서 도로, 생활공간까지.<br>웰콘은 안전시설물을 하나의 도시 디자인으로 바라봅니다.</p>
-        <div class="b-scroll">SCROLL TO EXPLORE <i></i></div>
+  <section class="b-manifesto home-combined is-factory" aria-label="웰콘 공장 및 기업 철학">
+    <div class="manifesto-photos" aria-hidden="true">
+      <img src="assets/wellcon-main-building.png" alt="" class="active manifesto-factory" fetchpriority="high" decoding="async">
+      <img src="assets/company-profile/project-backdrop-2.webp" alt="" loading="eager" decoding="async">
+      <img src="assets/company-profile/project-backdrop-1.webp" alt="" class="" loading="lazy" decoding="async">
+      <img src="assets/company-profile/project-backdrop-3.webp" alt="" class="" loading="lazy" decoding="async">
+    </div>
+    <p class="factory-message">
+      <span style="--line:0">안전하고 아름다운 세상을 만드는 것은</span>
+      <span style="--line:1">안전시설물이 아니라</span>
+      <span style="--line:2">배려하고 양보하는 우리의 마음입니다.</span>
+      <span style="--line:3">달팽이마저 안전한 거리,</span>
+      <span style="--line:4">웰콘의 소명입니다.</span>
+    </p>
+    
+    <div class="b-manifesto-copy reveal">
+      <div class="manifesto-message">
+      <span class="manifesto-brush"><span class="manifesto-hanja" lang="ko">眞</span><span class="manifesto-slogan">최고의 품질을 추구합니다</span></span>
+      <p>그 어느 것도 비교할 수 없는 명작을 만드는 장인의 마음으로 항상 최고의 품질을 추구합니다.</p>
       </div>
     </div>
-    <div class="b-index">01</div>
-  </section>
-
-  <section class="b-manifesto">
-    <div class="b-side-label">WHO WE ARE</div>
-    <div class="b-manifesto-copy reveal">
-      <span>안전은 보이지 않아도<br>도시를 지탱합니다.</span>
-      <p>㈜웰콘은 2010년 설립 이후 교량난간, 차량방호울타리, 디자인형울타리 등 공공 인프라의 안전과 경관을 함께 연구해 왔습니다. 기능을 충족하는 것에 머물지 않고, 기술과 디자인이 공존하는 도시 시설물을 만듭니다.</p>
-    </div>
-    <div class="b-index dark">02</div>
-  </section>
-
-  <section class="b-numbers">
-    <div class="b-number reveal"><strong>2010</strong><span>WELLCON<br>ESTABLISHED</span></div>
-    <div class="b-number reveal"><strong>15+</strong><span>YEARS OF<br>ENGINEERING</span></div>
-    <div class="b-number reveal"><strong>SB</strong><span>CRASH TEST<br>TECHNOLOGY</span></div>
-    <div class="b-number reveal"><strong>MAS</strong><span>PUBLIC PROCUREMENT<br>PRODUCTS</span></div>
+    
   </section>
 
   <section class="b-capability">
     <div class="b-cap-title reveal">
-      <small>03 / WHAT WE BUILD</small>
+      
       <h2>MAIN<br>PRODUCTS ITEM</h2>
     </div>
     <div class="b-cap-list">
@@ -882,14 +934,6 @@ body.home-landing main.concept-b > section.b-hero::before {
     </div>
   </section>
 
-  <section class="b-principles">
-    <div class="b-principles-head reveal"><small>OUR PRINCIPLES</small><h2>세 가지 기준으로<br>도시의 안전을 만듭니다.</h2></div>
-    <div class="b-principle-grid">
-      <article class="reveal"><span>01</span><h3>ENGINEERING</h3><b>기술</b><p>실물충돌시험과 지속적인 연구개발을 통해 실제 환경에서 신뢰할 수 있는 안전성능을 추구합니다.</p></article>
-      <article class="reveal"><span>02</span><h3>SAFETY</h3><b>안전</b><p>사람과 차량, 도시공간 사이의 경계를 더 안전하게 만드는 것이 웰콘 제품의 출발점입니다.</p></article>
-      <article class="reveal"><span>03</span><h3>DESIGN</h3><b>디자인</b><p>공공시설물도 도시경관의 일부라는 관점에서 기능과 형태가 조화를 이루도록 설계합니다.</p></article>
-    </div>
-  </section>
 
 </main>
 
@@ -1042,4 +1086,52 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   })();
   </script>
+<script>
+(() => {
+  const section = document.querySelector('main.concept-b .b-manifesto');
+  const photos = [...section.querySelectorAll('.manifesto-photos img')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const message = section.querySelector('.manifesto-message');
+  const fields = ['.manifesto-hanja', '.manifesto-slogan', 'p'].map(selector => message.querySelector(selector));
+  const copy = [
+    null,
+    fields.map(field => field.textContent),
+    ["善", "안전한 세상을 추구합니다", "보다 착한 제품으로 국민의 안전을 도모하는 데 기여하겠습니다."],
+    ['美', '아름다운 세상을 추구합니다', '경관을 살리는 조화로운 아름다움, 지역의 특색을 살리는 개연성 있는 아름다움, 사용자의 편의까지 생각하는 아름다움을 만듭니다.']
+  ];
+  let index = 0, timer, swapTimer, visible = false;
+  function sync() {
+    clearInterval(timer);
+    clearTimeout(swapTimer);
+    message.classList.remove("is-swapping");
+    if (reduced.matches || !visible || document.hidden || document.body.classList.contains('intro-playing')) return;
+    timer = setInterval(() => {
+      message.classList.add('is-swapping');
+      swapTimer = setTimeout(() => {
+        photos[index].classList.remove('active');
+        index = (index + 1) % photos.length;
+        photos[index].classList.add('active');
+        section.classList.toggle('is-factory', index === 0);
+        if (copy[index]) fields.forEach((field, i) => { field.textContent = copy[index][i]; });
+        message.classList.remove('is-swapping');
+        message.classList.remove('is-writing');
+        void message.offsetWidth;
+        message.classList.add('is-writing');
+      }, 550);
+    }, 4500);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { if (entry.isIntersecting && !visible && index !== 0 && !reduced.matches) {
+      message.classList.remove('is-writing');
+      void message.offsetWidth;
+      message.classList.add('is-writing');
+    }
+    visible = entry.isIntersecting; sync(); }).observe(section);
+  }
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener?.('change', sync);
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  sync();
+})();
+</script>
 </body></html>
