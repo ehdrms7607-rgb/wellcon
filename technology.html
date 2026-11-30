@@ -607,7 +607,25 @@ footer a,.site-footer a{
 
 <link rel="stylesheet" href="apple-site.css">
 <link rel="stylesheet" href="wellcon-boundary.css">
-<link rel="stylesheet" href="header-final-fix.css?v=20260922-1"><script defer src="wellcon-boundary.js"></script></head><body><header class="site-header">
+<link rel="stylesheet" href="header-final-fix.css?v=20260922-1"><script defer src="wellcon-boundary.js"></script><style id="product-matched-title-style">
+main h1.product-matched-title {
+  font-family: "Noto Sans KR", sans-serif !important;
+  font-size: clamp(32px, 3.8vw, 58px) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.045em !important;
+}
+@media (max-width: 768px) {
+  main h1.product-matched-title {
+    font-size: 26px !important;
+    letter-spacing: -.05em !important;
+  }
+}
+</style>
+<style id="wellcon-page-title-layout">
+@media (max-width:768px) { main h1.product-matched-title { --wellcon-tech-title-size: 26px; } }
+</style>
+</head><body><header class="site-header">
   <a class="brand brand-logo" href="index.html" aria-label="웰콘 홈"><img src="assets/wellcon-logo.png" alt="WELLCON 웰콘 로고"></a>
   <nav class="desktop-nav" aria-label="주요 메뉴"><a href="company.html">회사소개</a><div class="product-menu-wrap">
 <a href="bridge-railing.html">제품소개</a>
@@ -662,7 +680,7 @@ footer a,.site-footer a{
 <section class="section" style="padding-top:150px;min-height:72vh">
 <div class="container">
 
-<h1 style="font-size:clamp(34px,5vw,58px);margin:10px 0 18px">기술자료</h1>
+<h1 class="product-matched-title" style="margin:10px 0 18px;font-size:var(--wellcon-tech-title-size,clamp(32px,3.8vw,58px))!important">기술자료</h1>
 <div style="border-top:2px solid #111">
 <a href="assets/technical/2014%20%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EB%B6%80%20%EB%B0%A9%ED%98%B8%EC%9A%B8%ED%83%80%EB%A6%AC%20%EC%A7%80%EC%B9%A8.hwp" download
 style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 8px;border-bottom:1px solid #ddd;text-decoration:none;color:inherit">
