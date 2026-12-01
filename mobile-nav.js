@@ -1,15 +1,51 @@
 // Sort product models by letter prefix, then by numeric model number.
 (function () {
   var collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base', ignorePunctuation: true });
+  var removedModels = new Set([
+    'WC-013B', 'WC-024H', 'WC-032H', 'WC-108SW', 'WC-111SW', 'WC-142H',
+    'WC-155H', 'WC-255H', 'WC-282H', 'WC-284H', 'WC-286H', 'WC-291H',
+    'WC-293H', 'WC-294H', 'WC-295H', 'WC-400C', 'WC-490H', 'WC-509H',
+    'WC-512HW', 'WC-606H', 'WC-702H-N', 'WC-707H', 'WC-710H', 'WC-730H',
+    'WC-789H', 'WC-909H', 'WC-1003', 'WC-1115H', 'WC-2000LIFE', 'WC-2500LIFE',
+    'WC-5119H', 'WC-5140H', 'WC-5200H', 'WC-5227H', 'WC-5281H', 'WC-5298H',
+    'WC-5808H', 'WC-5905H', 'WC-SJ-1250', 'WC142H', 'WC294H', 'WC-2000LFIE',
+    'WC-2500LFIE', 'WC-5298',
+    'ADAM-JS-01SZONE', 'ADAM-JS-012', 'WC-120SW', 'WC-245H', 'WF-005SW'
+  ]);
+  // G2B sales order from the eight supplied screenshots (all periods).
+  var salesRanks = new Map([
+    'MAMMOS-485', 'ADAM-485', 'MAMMOS-480', 'WC-222H', 'MAMMOS-475',
+    'WC-244H', 'CROWN-0808', 'MAMMOS-JS-01', 'WC-008C', 'WC-203C',
+    'ADAM-475', 'CAPTAIN-0315', 'WC-201C', 'WC-KWE-410SB4', 'WC-228H',
+    'WC-229H', 'MAMMOS-JS-07', 'WC-231H', 'WC-247H', 'WC-006H',
+    'WC-223H', 'WC-103SW', 'WC-234H', 'WC-135H', 'WC-250H',
+    'WC-903H', 'WC-077H', 'WC-883H', 'WC-701H', 'WC-004PM',
+    'WC-222H-H', 'WC-308H', 'ADAM-JS-08', 'ADAM-JS-04', 'MAMMOS-485-A',
+    'MAMMOS-JS-14', 'WC-282H', 'WC-1111H', 'WC-1208H', 'CROWN-0808-B',
+    'WC-5888H', 'WC-1213H', 'MAMMOS-JS-19', 'WC-007PM', 'WC-419H',
+    'WC-107SW', 'WC-488H', 'WC-5035H', 'ADAM-JS-10', 'MAMMOS-485-C',
+    'WC-302H-NEW', 'WC-130SW', 'WC-309H', 'WC-002GLS', 'SWF-002',
+    'WC-140SW', 'SANTA-400C', 'WC-5105SW', 'WC-080H', 'GLS-01F',
+    'WC-5803H', 'ADAM-JS-011', 'SWF-008', 'ADAM-JS-17', 'WC-001GLS',
+    'WCF-02TV', 'WC-205C', 'WC-204C', 'WC-5906H', 'WC-600H',
+    'WC-333H', 'WC-283H-N', 'WC-733H', 'WC-019GLS', 'GLS-02F',
+    'GLS-03F', 'WC-018GLS', 'WC-013GLS', 'WD-001H', 'WC-2800LIFE'
+  ].map(function (model, index) { return [model, index]; }));
+  salesRanks.set("WC-2224-H", salesRanks.get("WC-222H-H"));
   function modelName(card) {
-    var title = card.querySelector('h3');
-    return title ? title.textContent.trim().normalize('NFKC') : '';
+    var title = card.querySelector('h3 .product-model-name') || card.querySelector('h3');
+    return title ? title.textContent.trim().normalize('NFKC').replace(/_낮$/, '') : '';
   }
   function modelPrefix(name) {
     return name.split(/[0-9]/, 1)[0].replace(/[\s._-]+$/g, '');
   }
   function sortProducts() {
     document.querySelectorAll('main .catalog-grid, main .product-grid').forEach(function (grid) {
+      // Exclude only the specified product models from the catalog.
+      Array.from(grid.children).forEach(function (card) {
+        if (card.matches('.catalog-card, .product-card') &&
+            (removedModels.has(modelName(card).toUpperCase()) || /^(?:WCF-0[134678]TV|ARA-00[12]SW|WC-00[6789]GLS|MAMMOS-JS-(?:08|20)|ROTA-001|SWF-00[39]|WC-003BIS|WC-008HW)$/i.test(modelName(card)))) card.remove();
+      });
       var entries = Array.from(grid.children).filter(function (card) {
         return card.matches('.catalog-card, .product-card') && modelName(card);
       }).map(function (card) {
@@ -17,7 +53,15 @@
         return { card: card, name: name, prefix: modelPrefix(name) };
       });
       if (entries.length < 2) return;
+      var useSalesOrder = /(?:^|\/)bridge-railing\.html$/i.test(window.location.pathname);
       var sorted = entries.slice().sort(function (a, b) {
+        if (useSalesOrder) {
+          var ar = salesRanks.get(a.name.toUpperCase());
+          var br = salesRanks.get(b.name.toUpperCase());
+          var difference = (ar === undefined ? salesRanks.size : ar) -
+            (br === undefined ? salesRanks.size : br);
+          if (difference) return difference;
+        }
         return collator.compare(a.prefix, b.prefix) || collator.compare(a.name, b.name);
       });
       if (sorted.every(function (item, i) { return item === entries[i]; })) return;
@@ -476,15 +520,23 @@
       var cards = Array.from(grid.children).filter(function (el) {
         return el.matches('.catalog-card, .product-card');
       });
-      if (cards.length <= pageSize || grid.dataset.wcPaginated) return;
+      if (!cards.length || grid.dataset.wcPaginated) return;
       grid.dataset.wcPaginated = 'true';
       var nav = document.createElement('nav');
       nav.className = 'wc-product-pages';
       nav.setAttribute('aria-label', '제품 목록 페이지');
       grid.after(nav);
       var page = 1;
+      var query = '';
+      function searchKey(value) {
+        return value.normalize('NFKC').toLowerCase().replace(/[\s_\p{Pd}−]+/gu, '');
+      }
       function eligible() {
-        return cards.filter(function (card) { return !card.hidden && card.style.display !== 'none'; });
+        return cards.filter(function (card) {
+          if (card.hidden || card.style.display === 'none') return false;
+          var image = card.querySelector('img');
+          return !query || searchKey(card.textContent + ' ' + (image ? image.alt : '')).includes(query);
+        });
       }
       function render(moveFocus) {
         var matches = eligible();
@@ -492,6 +544,7 @@
         page = Math.min(page, Math.max(pages, 1));
         var visible = new Set(matches.slice((page - 1) * pageSize, page * pageSize));
         cards.forEach(function (card) { card.toggleAttribute('data-wc-page-hidden', !visible.has(card)); });
+        if (searchStatus) searchStatus.textContent = query ? '검색 결과 ' + matches.length + '개' : '';
         nav.hidden = pages <= 1;
         nav.replaceChildren();
         for (var n = 1; n <= pages; n++) {
@@ -517,7 +570,7 @@
         if (!name) return false;
         var index = eligible().findIndex(function (card) {
           var title = card.querySelector('h3');
-          return title && title.textContent.trim().toLowerCase() === name.trim().toLowerCase();
+          return title && title.textContent.trim().replace(/_낮$/, '').toLowerCase() === name.trim().replace(/_낮$/, '').toLowerCase();
         });
         if (index < 0) return false;
         page = Math.floor(index / pageSize) + 1;
@@ -530,17 +583,32 @@
         render(true);
       });
       var search = grid.parentElement.querySelector('.page-product-search');
-      if (search) {
-        function resetSearch() {
+      var searchStatus = grid.parentElement.querySelector('.page-product-search-status');
+      if (!search) {
+        search = document.createElement('div');
+        search.className = 'page-product-search wc-product-search';
+        search.innerHTML = '<input type="search" aria-label="제품 검색" placeholder="제품명 또는 식별번호 검색"><button type="button">검색</button>';
+        grid.before(search);
+      }
+      if (!searchStatus) {
+        searchStatus = document.createElement('div');
+        searchStatus.className = 'page-product-search-status';
+        searchStatus.setAttribute('aria-live', 'polite');
+        grid.before(searchStatus);
+      }
+      var input = search.querySelector('input');
+      if (input) {
+        function runSearch(event) {
+          if (event.type === 'click' && !event.target.closest('button')) return;
+          if (event.type === 'keydown' && (event.key !== 'Enter' || event.isComposing)) return;
+          event.stopPropagation();
+          if (event.type !== 'input') event.preventDefault();
+          query = searchKey(input.value);
           page = 1;
-          queueMicrotask(function () { render(false); });
+          render(false);
         }
-        search.addEventListener('input', resetSearch);
-        search.addEventListener('click', function (event) {
-          if (event.target.closest('button')) resetSearch();
-        });
-        search.addEventListener('keydown', function (event) {
-          if (event.key === 'Enter') resetSearch();
+        ['input', 'click', 'keydown'].forEach(function (type) {
+          search.addEventListener(type, runSearch, true);
         });
       }
       window.addEventListener('hashchange', function () {
@@ -553,4 +621,25 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { queueMicrotask(installProductPagination); }, {once:true});
   } else installProductPagination();
+})();
+
+// Clean model labels without changing asset URLs or model identifiers.
+(function () {
+  function cleanLabels() {
+    document.querySelectorAll('main :is(.catalog-grid, .product-grid) > :is(.catalog-card, .product-card)').forEach(function (card) {
+      var title = card.querySelector('h3');
+      if (!title || !/_낮\s*$/.test(title.textContent)) return;
+      var walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+      var last;
+      while (walker.nextNode()) {
+        if (walker.currentNode.data.trim()) last = walker.currentNode;
+      }
+      if (last) last.data = last.data.replace(/_낮(\s*)$/, '$1');
+      var image = card.querySelector('img[alt]');
+      if (image) image.alt = image.alt.replace(/_낮(\s*)$/, '$1');
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { queueMicrotask(cleanLabels); }, {once:true});
+  } else cleanLabels();
 })();
