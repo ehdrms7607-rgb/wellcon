@@ -725,3 +725,30 @@ html body footer .wellcon-footer-marks img:last-child { width:68px; }
   html body footer .wellcon-footer-marks img {width:32px;height:39px;}
   html body footer .wellcon-footer-marks img:last-child {width:47px;}
 }
+
+/* Numbered catalog pages */
+main [data-wc-page-hidden], .wc-product-pages[hidden] {
+  display: none !important;
+}
+.wc-product-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 28px 0;
+}
+.wc-product-pages button {
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  cursor: pointer;
+}
+.wc-product-pages button[aria-current="page"] {
+  border-color: #222;
+  background: #222;
+  color: #fff;
+}
