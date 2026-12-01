@@ -466,3 +466,91 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyCompanyFooter);
   else applyCompanyFooter();
 })();
+
+// Numbered pages for product category grids, after the existing sort.
+(function () {
+  var pageSize = 9;
+  function installProductPagination() {
+    var grids = document.querySelectorAll('main .catalog-grid, main .product-grid');
+    grids.forEach(function (grid) {
+      var cards = Array.from(grid.children).filter(function (el) {
+        return el.matches('.catalog-card, .product-card');
+      });
+      if (cards.length <= pageSize || grid.dataset.wcPaginated) return;
+      grid.dataset.wcPaginated = 'true';
+      var nav = document.createElement('nav');
+      nav.className = 'wc-product-pages';
+      nav.setAttribute('aria-label', '제품 목록 페이지');
+      grid.after(nav);
+      var page = 1;
+      function eligible() {
+        return cards.filter(function (card) { return !card.hidden && card.style.display !== 'none'; });
+      }
+      function render(moveFocus) {
+        var matches = eligible();
+        var pages = Math.ceil(matches.length / pageSize);
+        page = Math.min(page, Math.max(pages, 1));
+        var visible = new Set(matches.slice((page - 1) * pageSize, page * pageSize));
+        cards.forEach(function (card) { card.toggleAttribute('data-wc-page-hidden', !visible.has(card)); });
+        nav.hidden = pages <= 1;
+        nav.replaceChildren();
+        for (var n = 1; n <= pages; n++) {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = String(n);
+          button.dataset.page = String(n);
+          button.setAttribute('aria-label', n + '페이지');
+          if (n === page) button.setAttribute('aria-current', 'page');
+          nav.appendChild(button);
+        }
+        if (moveFocus) {
+          nav.querySelector('[aria-current="page"]')?.focus({preventScroll:true});
+          grid.scrollIntoView({block:'start'});
+        }
+      }
+      function openLinkedProduct() {
+        var name = new URLSearchParams(location.search).get('product') || '';
+        if (location.hash && (location.hash.startsWith('#product=') || !name)) {
+          var raw = location.hash.replace(/^#(?:product=)?/, '');
+          try { name = decodeURIComponent(raw); } catch (_) { name = raw; }
+        }
+        if (!name) return false;
+        var index = eligible().findIndex(function (card) {
+          var title = card.querySelector('h3');
+          return title && title.textContent.trim().toLowerCase() === name.trim().toLowerCase();
+        });
+        if (index < 0) return false;
+        page = Math.floor(index / pageSize) + 1;
+        return true;
+      }
+      nav.addEventListener('click', function (event) {
+        var button = event.target.closest('button[data-page]');
+        if (!button || Number(button.dataset.page) === page) return;
+        page = Number(button.dataset.page);
+        render(true);
+      });
+      var search = grid.parentElement.querySelector('.page-product-search');
+      if (search) {
+        function resetSearch() {
+          page = 1;
+          queueMicrotask(function () { render(false); });
+        }
+        search.addEventListener('input', resetSearch);
+        search.addEventListener('click', function (event) {
+          if (event.target.closest('button')) resetSearch();
+        });
+        search.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') resetSearch();
+        });
+      }
+      window.addEventListener('hashchange', function () {
+        if (openLinkedProduct()) render(false);
+      });
+      openLinkedProduct();
+      render(false);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { queueMicrotask(installProductPagination); }, {once:true});
+  } else installProductPagination();
+})();
