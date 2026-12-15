@@ -892,18 +892,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 html.welcome,html.welcome body{overflow:hidden!important;background:#050505!important}
 html.welcome body:before{content:"";position:fixed;inset:0;background:#050505;z-index:2147483645;pointer-events:none}
 html.welcome .factory-message span{animation-play-state:paused!important}
-#wc-gate{position:fixed;inset:0;width:100%;height:100%;z-index:2147483646;pointer-events:none;background:#050505;transition:opacity 1.15s cubic-bezier(.42,0,.34,1)}
+#wc-gate{position:fixed;inset:0;width:100%;height:100%;z-index:2147483646;pointer-events:none;background:#050505;transition:opacity .78s cubic-bezier(.42,0,.34,1)}
 #wc-gate iframe{opacity:0;transition:opacity 1s cubic-bezier(.33,0,.35,1)}
 #wc-gate.lit iframe{opacity:1}
 </style><script>
-(()=>{let seen=false;try{seen=sessionStorage.getItem('wcOpeningV6')==='1'}catch{}
+(()=>{let seen=false;try{seen=sessionStorage.getItem('wcOpeningV8')==='1'}catch{}
 if(!seen&&!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('welcome')})();
 </script><style>
 #wc-main .manifesto-message p{display:none}
 #wc-main .manifesto-message{transition:opacity .25s ease,transform .25s ease}
 #wc-main .manifesto-photos img{transition:opacity .65s ease,transform .65s ease}
 #wc-main .wc-final{transition:opacity .58s ease}
-</style><style>.home-combined .manifesto-slogan{font-family:WcInk,"Nanum Brush Script",cursive!important}.home-combined .manifesto-message,.home-combined .manifesto-message p{color:white!important}</style></head>
+</style><style>.home-combined .manifesto-slogan{font-family:WcInk,"Nanum Brush Script",cursive!important}.home-combined .manifesto-message,.home-combined .manifesto-message p{color:white!important}</style><style id="wc-mobile-slider">
+main.concept-b .home-combined.is-factory .b-manifesto-copy,main.concept-b .home-combined.is-factory .b-manifesto-copy *,main.concept-b .home-combined:not(.is-factory) .factory-message{visibility:hidden!important;opacity:0!important;transition:none!important}
+@media(max-width:980px),(hover:none) and (pointer:coarse){
+ main.concept-b .b-manifesto.home-combined{overflow:hidden;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:1fr;min-height:92svh}
+ .home-combined .b-manifesto-copy{grid-column:1!important;grid-row:1;min-width:0;width:100%}
+ .home-combined.is-factory .b-manifesto-copy,
+ .home-combined:not(.is-factory) .factory-message,
+ .home-combined.wc-playing .b-manifesto-copy,
+ .home-combined.wc-playing .factory-message,
+ .home-combined .manifesto-photos img:not(.active){display:none!important}
+ .home-combined .manifesto-photos img.active{transition:none;opacity:1!important;animation:wc-drift 5.1s ease-out both}
+ .home-combined .manifesto-photos,.home-combined .factory-message,.home-combined .b-manifesto-copy{transition:opacity .45s ease!important}
+ .home-combined.wc-out .manifesto-photos,.home-combined.wc-out .factory-message,.home-combined.wc-out .b-manifesto-copy,.home-combined.wc-playing .manifesto-photos{opacity:0!important}
+ .home-combined .wc-final{transition:opacity .45s ease!important}
+ .home-combined .wc-final.retiring{display:none!important}
+ .home-combined .manifesto-message p{margin:22px 0 0;padding-left:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;font-size:clamp(14px,3.9vw,17px)}
+ main.concept-b .home-combined .manifesto-brush{font-size:clamp(30px,9.6vw,64px);line-height:1.15}
+ @keyframes wc-drift{from{transform:scale(1.035)}to{transform:scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){.home-combined .manifesto-photos img.active{animation:none}}
+</style></head>
 <body class="home-landing">
 <header class="site-header">
   <a class="brand brand-logo" href="index.html" aria-label="웰콘 홈"><img src="https://ehdrms7607-rgb.github.io/wellcon/assets/wellcon-logo.png" alt="WELLCON 웰콘 로고"></a>
@@ -960,7 +980,7 @@ if(!seen&&!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches
 </header>
 
 <main class="concept-b">
-  <template id="wc-start"><div id="wc-gate" aria-label="진선미 난간 조립"><iframe title="眞善美" tabindex="-1" style="display:block;width:100%;height:100%;border:0;pointer-events:none" src="wellcon-assembly.html?v=smooth6"></iframe></div></template>
+  <template id="wc-start"><div id="wc-gate" aria-label="진선미 난간 조립"><iframe title="眞善美" tabindex="-1" style="display:block;width:100%;height:100%;border:0;pointer-events:none" src="wellcon-assembly.html?v=flight8"></iframe></div></template>
   <section class="b-manifesto home-combined is-factory" aria-label="웰콘 공장 및 기업 철학">
     
     <div class="manifesto-photos" aria-hidden="true">
@@ -1101,12 +1121,12 @@ document.addEventListener('DOMContentLoaded', function(){
   const tpl=document.querySelector('#wc-start');
   const gate=tpl.content.firstElementChild.cloneNode(true),frame=gate.querySelector('iframe');
   let done=false;
-  const timeout=setTimeout(finish,11000);
+  const timeout=setTimeout(finish,18000);
   function finish(){
     if(done)return;done=true;clearTimeout(timeout);
-    try{sessionStorage.setItem('wcOpeningV6','1')}catch{}
+    try{sessionStorage.setItem('wcOpeningV8','1')}catch{}
     root.classList.remove('welcome');gate.style.opacity='0';
-    setTimeout(()=>{gate.remove();document.dispatchEvent(new Event('wc-intro-end'))},1200)
+    setTimeout(()=>{gate.remove();document.dispatchEvent(new Event('wc-intro-end'))},820)
   }
   addEventListener('message',e=>{
     if(done||e.source!==frame.contentWindow)return;
@@ -1134,7 +1154,7 @@ document.addEventListener('DOMContentLoaded', function(){
   let film=null,watch;
   function factory(){
     if(!film)return;
-    const old=film;film=null;clearTimeout(watch);
+    const old=film;film=null;clearTimeout(watch);old.classList.add("retiring");
     photos[i].classList.remove('active');i=0;photos[0].classList.add('active');
     section.classList.remove('wc-playing');section.classList.add('is-factory');
     setTimeout(()=>old.remove(),1000);sync();
@@ -1148,16 +1168,16 @@ document.addEventListener('DOMContentLoaded', function(){
     if(!film||e.source!==film.contentWindow)return;
     if(e.data==='lit'){
       clearTimeout(watch);section.classList.add('wc-playing');
-      watch=setTimeout(factory,10500);
+      watch=setTimeout(factory,14500);
     }else if(e.data==='end')factory()
   });
   function sync(){
     if(film){if(!visible||document.hidden||reduced.matches)factory();return}
-    clearTimeout(timer);clearTimeout(swap);
+    clearTimeout(timer);clearTimeout(swap);section.classList.remove('wc-out');
     message.classList.remove('is-swapping');
     if(!visible||document.hidden||reduced.matches||document.getElementById('wc-gate')||document.documentElement.classList.contains('welcome'))return;
     timer=setTimeout(()=>{
-      message.classList.add('is-swapping');
+      section.classList.add('wc-out');message.classList.add('is-swapping');
       swap=setTimeout(()=>{
         if(i===photos.length-1){play();return}
         photos[i].classList.remove('active');
