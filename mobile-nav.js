@@ -643,3 +643,18 @@
     document.addEventListener('DOMContentLoaded', function () { queueMicrotask(cleanLabels); }, {once:true});
   } else cleanLabels();
 })();
+
+// Link directly to the full project gallery in both site menus.
+(function(){
+  function projectLinks(){
+    document.querySelectorAll('.site-header .project-menu-wrap,.site-header .mobile-submenu-wrap').forEach(function(group){
+      var link=group.querySelector('a[href="projects.html"],a[href="./projects.html"]');
+      if(!link)return;
+      var direct=link.cloneNode(false);
+      direct.textContent='시공사례';
+      group.replaceWith(direct);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',projectLinks);
+  else projectLinks();
+})();
