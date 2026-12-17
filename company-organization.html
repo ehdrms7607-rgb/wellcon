@@ -858,13 +858,41 @@ body > footer.simple-footer { flex: 0 0 auto; }
  .cp-org .cp-org-branches>li li{font-size:13px}
 }
 </style>
-<style id="wellcon-org-orbit-style">.wellcon-org-orbit{box-sizing:border-box; *{box-sizing:border-box}
-
-&{position:relative;min-height:760px;color:#fff;text-shadow:none;padding:48px clamp(24px,5vw,64px) 35px;background:linear-gradient(115deg,#11171a9e,#101319b0 67%,#17191cba),url(assets/wellcon-main-building.png) center 53%/cover} .org-topline{max-width:1072px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff30;padding-bottom:15px;font-size:12px;letter-spacing:.19em;color:#e0e3e7} .org-topline b{color:#ff4b4b;font-size:21px;font-style:italic;letter-spacing:.03em}h1{font-size:45px;margin:24px auto 0;max-width:1072px;letter-spacing:-.05em}.chart{position:relative;width:100%;max-width:1072px;height:486px;margin:0 auto}.map{position:absolute;inset:0;width:100%;height:100%}.chief{position:absolute;left:11.4%;top:28%;width:19.8%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;justify-items:center;background:#f4f2ee;color:#191b1f;border:1px solid white;box-shadow:0 0 0 11px #ffffff15}.chief b{font-size:34px;letter-spacing:-.06em}.chief span{color:#bb1825;font-size:11px;font-weight:800;letter-spacing:.21em;margin-bottom:8px}.chief i{width:22px;height:2px;background:#df2533;margin-top:15px}.branches{list-style:none;padding:0;margin:0}.branch{--x:51%;position:absolute;left:var(--x);top:var(--y);width:min(47%,450px);min-height:80px;display:flex;align-items:center;padding:13px 36px 13px 22px;background:#fff;color:#000;clip-path:polygon(0 0,95% 0,100% 50%,95% 100%,0 100%);border-left:2px solid #ed343f}.branch:nth-child(1),.branch:nth-child(4){--x:42%}.branch h2{color:#000;font-size:18px;line-height:1.25;margin:0;letter-spacing:-.035em}.caption{max-width:1072px;margin:0 auto;border-top:1px solid #ffffff30;padding-top:14px;font-size:11px;letter-spacing:.17em;color:#c7cbd0}
-@media(max-width:900px){&{min-height:100vh;padding:26px 20px 32px}h1{font-size:32px}.chart{height:auto;margin:28px 0}.map{display:none}.chief{position:relative;left:auto;top:auto;width:134px;margin:0 auto 24px}.chief b{font-size:24px}.branches{display:grid;gap:8px}.branch{position:relative;left:auto;top:auto;width:100%;min-height:0;clip-path:none}}
-
-}</style>
-<style id="company-full-background">
+<style>#wc-network{position:relative;isolation:isolate;background:#030405;color:#fff;overflow:hidden;height:clamp(570px,calc(100svh - 134px),960px);font-family:'Noto Sans KR',sans-serif}
+#wc-network *{box-sizing:border-box}
+#wc-network canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wc-network h1{position:absolute;top:6%;left:7%;font-size:clamp(30px,3vw,58px);line-height:1.3;letter-spacing:-.06em;color:white;margin:0;font-weight:700;text-shadow:0 0 18px #000}
+#wc-network .net-map{position:absolute;inset:10% 0 2%;max-width:1580px;margin:auto}
+.net-map ol{margin:0;padding:0;list-style:none}
+.net-map li,.net-map .net-core{position:absolute;transform:translate(-50%,-50%)}
+.net-map li{left:21%;top:24%}
+.net-map li:nth-child(even){left:79%}
+.net-map li:nth-child(n+3){top:76%}
+.net-map .net-core{top:50%;left:50%;display:grid;place-items:center;width:clamp(116px,10vw,178px);aspect-ratio:1;background:linear-gradient(135deg,#fa3347,#b0061e);box-shadow:0 0 58px #ff122b48,inset 0 0 0 1px #ff6270;font-size:clamp(21px,1.9vw,34px);letter-spacing:-.045em}
+.net-map .net-core:before,.net-map .net-core:after{content:'';position:absolute;inset:-10px;border:1px solid #ff314888}
+.net-map .net-core:after{inset:-19px;border-color:#ff31482b}
+#wc-network button{cursor:pointer;color:#fff;transition:opacity .35s,background .35s,border-color .35s,box-shadow .35s}
+#wc-network .net-map button{width:clamp(178px,16vw,270px);height:clamp(84px,7vw,114px);display:flex;align-items:center;justify-content:center;gap:1vw;border:1px solid #8b949d;background:#090c10;padding:0;font:600 clamp(18px,1.6vw,29px)/1.15 'Noto Sans KR',sans-serif;letter-spacing:-.04em;border-radius:0}
+#wc-network .net-map button::before,#wc-network .net-map button::after{content:'';position:absolute;width:6px;height:6px;background:#dce2e9;top:-2px;left:-2px}
+#wc-network .net-map button::after{top:auto;left:auto;right:-2px;bottom:-2px}
+#wc-network svg{width:clamp(30px,2.55vw,46px);stroke:#bfcad5;fill:none;stroke-width:1.45;transition:stroke .3s}
+#wc-network button.hot{background:#21070c;border-color:#ff374a;box-shadow:0 0 38px #e8112a47}
+#wc-network button.hot svg{stroke:#ff4454}
+#wc-network button.quiet{opacity:1;color:#949ba3;border-color:#45494f}#wc-network button.quiet svg{stroke:#788491}
+#wc-network .net-toggle{position:absolute;right:4%;bottom:4%;background:#0a0c10;border-radius:50%;border:1px solid #ffffff60;width:42px;height:42px;font:16px Arial}
+#wc-network button:focus-visible{outline:2px solid white;outline-offset:6px}
+@media(max-width:720px){
+ #wc-network{height:clamp(565px,calc(100svh - 125px),790px)}
+ #wc-network h1{top:5%;font-size:29px}
+ #wc-network .net-map{inset:13% 0 6%}
+ #wc-network .net-map li{top:15%;left:25%}
+ #wc-network .net-map li:nth-child(even){left:75%}
+ #wc-network .net-map li:nth-child(n+3){top:85%}
+ #wc-network .net-map button{width:min(39vw,184px);height:90px;flex-direction:column;gap:7px;font-size:17px}
+ #wc-network .net-core{width:94px;font-size:19px}
+ #wc-network .net-toggle{top:5%;right:7%;width:36px;height:36px}
+}
+</style><style id="company-full-background">
 body > main.concept-b {
   display: flex;
   flex-direction: column;
@@ -934,18 +962,113 @@ body > main.concept-b > .wellcon-org-orbit {
 
 <main class="concept-b">
 <nav class="cp-page-nav" aria-label="회사소개 페이지"><ul><li><a href="company.html">회사소개</a></li><li><a href="company-history.html">회사 연혁</a></li><li><a href="company-business.html">사업품목</a></li><li><a href="company-organization.html" aria-current="page">회사 조직도</a></li><li><a href="company-certifications.html">산업지식재산권</a></li><li><a href="company-projects.html">공사실적</a></li></ul></nav>
-<section class="wellcon-org-orbit" aria-labelledby="org-title"><h1 id="org-title">회사 조직도</h1>
-<div class="chart"><svg class="map" viewBox="0 0 1072 486" preserveAspectRatio="none" aria-hidden="true">
-<circle cx="228" cy="243" r="154" fill="none" stroke="#ffffff20"/><circle cx="228" cy="243" r="176" fill="none" stroke="#ffffff20" stroke-dasharray="2 6"/>
-<path d="M253 56 A189 189 0 0 1 253 430" fill="none" stroke="#d4d8dd" stroke-width="1.5"/>
-<path d="M333 86 L390 65 H451 M405 176 H548 M405 309 H548 M333 400 L390 421 H451" fill="none" stroke="#ffffff85" stroke-width="1.3"/>
-<g fill="#fb414c" stroke="#fff" stroke-width="1.7"><circle cx="333" cy="86" r="5"/><circle cx="405" cy="176" r="5"/><circle cx="405" cy="309" r="5"/><circle cx="333" cy="400" r="5"/></g></svg>
-<div class="chief"><b>대표이사</b><i></i></div><ol class="branches">
-<li class="branch" style="--y:25px"><h2>R&amp;D</h2></li>
-<li class="branch" style="--y:136px"><h2>사업전략부</h2></li>
-<li class="branch" style="--y:269px"><h2>경영지원부</h2></li>
-<li class="branch" style="--y:381px"><h2>제조품질부</h2></li>
-</ol></div></section>
+<div id="wc-network" role="region" aria-labelledby="org-title">
+<canvas aria-hidden="true"></canvas>
+<h1 id="org-title">회사 조직도</h1>
+<div class="net-map">
+<div class="net-core"><b>대표이사</b></div>
+<ol aria-label="대표이사 산하 부서">
+<li><button type="button"><svg viewBox="0 0 40 40"><path d="M14 5h12m-9 0v11L6 33q-1 2 2 2h24q3 0 2-2L23 16V5M12 24h16M18 29h1m4 2h1"/></svg>R&amp;D</button></li>
+<li><button type="button"><svg viewBox="0 0 40 40"><path d="M5 33V6m0 27h30M10 23l8-9 6 5L35 7m-9 0h9v9M14 26v3m8-6v6m8-10v10"/></svg>사업전략부</button></li>
+<li><button type="button"><svg viewBox="0 0 40 40"><circle cx="20" cy="12" r="6"/><path d="M9 34v-3a11 11 0 0122 0v3H9ZM9 9a5 5 0 000 10M4 31v-3a8 8 0 016-6M31 9a5 5 0 010 10m5 12v-3a8 8 0 00-6-6"/></svg>경영지원부</button></li>
+<li><button type="button"><svg viewBox="0 0 40 40"><path d="M4 34V7h6l1 13 11-7v7l13-7v21H4ZM10 27h4m4 0h4m4 0h4"/></svg>제조품질부</button></li>
+</ol>
+</div>
+<button type="button" class="net-toggle" aria-label="모션 일시정지">Ⅱ</button>
+</div>
+<script>
+(()=>{
+const root=document.querySelector('#wc-network'),map=root.querySelector('.net-map'),core=root.querySelector('.net-core'),nodes=[...map.querySelectorAll('button')],toggle=root.querySelector('.net-toggle'),c=root.querySelector('canvas'),g=c.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+if(!g)return;
+let w,h,center,ends,grid=[],links=[],t=0,frame=0,last=0,view=false,paused=reduce.matches,hover=-1,pin=-1,active=-1,mouse=[-1e4,-1e4];
+const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,f)=>a.map((u,i)=>u+(b[i]-u)*f);
+function layout(){
+ let d=Math.min(devicePixelRatio,2);w=root.clientWidth;h=root.clientHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);
+ const base=root.getBoundingClientRect(),pos=e=>{const r=e.getBoundingClientRect();return [r.x-base.x+r.width/2,r.y-base.y+r.height/2]};
+ center=pos(core);ends=nodes.map(pos);
+ let seed=77;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ grid=[];links=[];const spacing=w<660?41:Math.min(82,Math.max(52,w/20)),cols=Math.ceil(w/spacing)+3;
+ for(let y=-1;y<=Math.ceil(h/spacing)+1;y++)for(let x=-1;x<cols-1;x++){
+  const j=grid.length;grid.push({x:x*spacing+w%spacing/2,y:y*spacing+h%spacing/2,a:rand()*6.28,b:rand(),size:rand()>.82?8:4});
+  for(let k of [1,cols,cols+1,cols-1])if(j>=k&&Math.abs(grid[j].x-grid[j-k].x)<spacing*1.2&&rand()<(k===1||k===cols ? .48:.16))links.push([j-k,j,rand()])
+ }
+ draw()
+}
+function line(a,b,col,l=1){g.strokeStyle=col;g.lineWidth=l;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
+function square([x,y],r,color,fill){g.fillStyle=fill||'#060709';g.fillRect(x-r/2,y-r/2,r,r);g.strokeStyle=color;g.lineWidth=.9;g.strokeRect(x-r/2,y-r/2,r,r)}
+function draw(){
+ if(!center)return;
+ const T=paused?Math.max(4,t):t;
+ g.clearRect(0,0,w,h);
+ const pts=grid.map(({x,y,a,b})=>{
+ const dx=x-mouse[0],dy=y-mouse[1],force=paused?0:.18*clamp(1-Math.hypot(dx,dy)/165);
+ const dest=[x+Math.cos(a+T*.34)*8+dx*force,y+Math.sin(a+T*.53)*8+dy*force];
+ const origin=[x+120*Math.cos(a),y+110*Math.sin(a)];
+ return T<1.05?mix(origin,center,ease((T-b*.32)/.73)):mix(center,dest,ease((T-1.05-b*.4)/1.08))
+ });
+ g.globalAlpha=.8*ease((T-1.35)/1.2);
+ for(const [u,v,b] of links){
+ line(pts[u],pts[v],'#545c65',.7);
+ const f=(T*.22+b*15)%6;
+ if(f<1){const p=mix(pts[u],pts[v],f);line(mix(pts[u],pts[v],clamp(f-.27)),p,'#89929e',1);g.fillStyle='#e8edf2';g.fillRect(p[0]-1.5,p[1]-1.5,3,3)}
+ }
+ grid.forEach(({b,a,size},j)=>{
+ if(b<.25)return;
+ g.globalAlpha=(.2+.55*b)*(.8+.2*Math.sin(a+T))*(1-.78*ease((T-.62)/.42)+.78*ease((T-1.4)/.9));
+ square(pts[j],size,'#adbac4',b>.97?'#97a2ac':'#07090a')
+ });
+ g.globalAlpha=1;
+ const grad=g.createRadialGradient(...center,0,...center,Math.max(200,Math.min(w*.49,h*.88)));
+ grad.addColorStop(0,'#010204fa');grad.addColorStop(.7,'#01020470');grad.addColorStop(1,'#01020411');g.fillStyle=grad;g.fillRect(0,0,w,h);
+ core.style.opacity=ease((T-.78)/.55);
+ ends.forEach((end,k)=>{
+ const on=active===k,muted=active>=0&&!on;
+ const start=1.48+k*.12,f=ease((T-start)/1.1);
+ const wide=Math.abs(end[0]-center[0])>Math.abs(end[1]-center[1]),sign=Math.sign(end[0]-center[0]);
+ const bend=wide?[center[0]+sign*Math.abs(end[1]-center[1]),end[1]]:[end[0],center[1]+Math.sign(end[1]-center[1])*Math.abs(end[0]-center[0])];
+ const point=q=>q<.56?mix(center,bend,q/.56):mix(bend,end,(q-.56)/.44);
+ function segment(a,b,col,width){
+ if(a<.56&&b>.56){line(point(a),bend,col,width);line(bend,point(b),col,width)}else line(point(a),point(b),col,width)
+ }
+ g.globalAlpha=muted?.26:1;
+ if(f>0){
+ segment(0,f,on?'#ff384b':'#a4afb9',on?2:1.2);
+ if(f>.56)square(bend,7,on?'#ff3449':'#edf0f4','#11151b');
+ const q=f<1?f:((T-start-1.1)*.42+k*.23)%1;
+ const p=point(q);
+ g.shadowColor='#ff273d';g.shadowBlur=10;segment(clamp(q-.11),q,'#ff213a',2);square(p,5,'#ff5a65','#fff');g.shadowBlur=0
+ }
+ g.globalAlpha=1;
+ nodes[k].parentElement.style.opacity=ease((T-start-.82)/.56)
+ });
+}
+function loop(now){frame=0;if(!view||document.hidden||paused){last=0;return}if(!last||now-last>=30){if(last)t+=Math.min(.08,(now-last)/1000);last=now;draw()}frame=requestAnimationFrame(loop)}
+function start(){if(view&&!paused&&!frame)frame=requestAnimationFrame(loop)}
+function select(){
+ active=hover>=0?hover:pin;
+ nodes.forEach((n,k)=>{n.setAttribute('aria-pressed',String(k===pin));n.classList.toggle('hot',k===active);n.classList.toggle('quiet',active>=0&&k!==active)});
+ draw()
+}
+nodes.forEach((n,k)=>{
+ n.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=k;select()}};
+ n.onpointerleave=()=>{hover=-1;select()};
+ n.onfocus=()=>{if(n.matches(':focus-visible')){hover=k;select()}};
+ n.onblur=()=>{hover=-1;select()};
+ n.onclick=()=>{pin=pin===k?-1:k;select()}
+});
+root.onpointermove=e=>{if(e.pointerType==='mouse'){let r=root.getBoundingClientRect();mouse=[e.clientX-r.left,e.clientY-r.top]}};
+root.onpointerleave=()=>mouse=[-1e4,-1e4];
+root.onclick=e=>{if(!e.target.closest('button')){pin=hover=-1;select()}};
+root.onkeydown=e=>{if(e.key==='Escape'){pin=hover=-1;select()}};
+function toggleMotion(v){paused=v;t=Math.max(4,t);toggle.textContent=paused?'▷':'Ⅱ';toggle.setAttribute('aria-label',paused?'모션 재생':'모션 일시정지');draw();start()}
+toggle.onclick=()=>toggleMotion(!paused);
+reduce.onchange=()=>toggleMotion(reduce.matches);
+if(paused)toggleMotion(true);
+new ResizeObserver(layout).observe(root);
+new IntersectionObserver(([e])=>{view=e.isIntersecting;start()}).observe(root);
+document.addEventListener('visibilitychange',start);layout();select();
+})();
+</script>
 </main>
 
 <footer class="footer simple-footer"><div class="container footer-cert-row"><div aria-label="웰콘 연락처" class="footer-contact-info">
