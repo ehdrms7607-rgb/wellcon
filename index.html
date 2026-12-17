@@ -889,14 +889,12 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 --><style>
-html.welcome,html.welcome body{overflow:hidden!important;background:#050505!important}
-html.welcome body:before{content:"";position:fixed;inset:0;background:#050505;z-index:2147483645;pointer-events:none}
-html.welcome .factory-message span{animation-play-state:paused!important}
-#wc-gate{position:fixed;inset:0;width:100%;height:100%;z-index:2147483646;pointer-events:none;background:#050505;transition:opacity .78s cubic-bezier(.42,0,.34,1)}
-#wc-gate iframe{opacity:0;transition:opacity 1s cubic-bezier(.33,0,.35,1)}
-#wc-gate.lit iframe{opacity:1}
+html.welcome,html.welcome body{overflow:hidden!important}
+html.welcome body:before{content:"";position:fixed;inset:0;background:#f5f6f7;z-index:2147483645}
+#wc-gate{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;background:radial-gradient(ellipse at 48% 39%,white,#f4f5f6 58%,#e4e7eb);transition:opacity .99s cubic-bezier(.37,0,.26,1)}
+#wc-gate canvas{display:block;width:100%;height:100%}
 </style><script>
-(()=>{let seen=false;try{seen=sessionStorage.getItem('wcParticlesWeb1')==='1'}catch{}
+(()=>{let seen=false;try{seen=sessionStorage.getItem('wcRail03')==='1'}catch{}
 if(!seen&&!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('welcome')})();
 </script><style>
 #wc-main .manifesto-message p{display:none}
@@ -1112,7 +1110,7 @@ main.concept-b .home-combined.is-factory .b-manifesto-copy,main.concept-b .home-
 </header>
 
 <main class="concept-b">
-  <template id="wc-start"><div id="wc-gate" aria-label="진선미 난간 조립"><iframe title="眞善美" tabindex="-1" style="display:block;width:100%;height:100%;border:0;pointer-events:none" src="wellcon-assembly.html?v=particles1"></iframe></div></template>
+  
   <section id="glass-home" class="b-manifesto home-combined" aria-label="웰콘 공장 및 기업 철학">
     
     <div class="stage"><div class="tilt"><div class="spin"></div></div></div><div class="glass-nav" role="group" aria-label="메인 슬라이드"><button data-step="-1" aria-label="이전">←</button><button data-page="0" aria-label="공장 전경"></button><button data-page="1" aria-label="진"></button><button data-page="2" aria-label="선"></button><button data-page="3" aria-label="미"></button><button data-step="1" aria-label="다음">→</button><button></button></div><div class="manifesto-photos" aria-hidden="true">
@@ -1233,24 +1231,68 @@ document.addEventListener('DOMContentLoaded', function(){
 (() => {
   const root=document.documentElement;
   if(!root.classList.contains('welcome'))return;
-  const tpl=document.querySelector('#wc-start');
-  const gate=tpl.content.firstElementChild.cloneNode(true),frame=gate.querySelector('iframe');
-  let done=false;
-  const timeout=setTimeout(finish,22000);
-  function finish(){
-    if(done)return;done=true;clearTimeout(timeout);
-    try{sessionStorage.setItem('wcParticlesWeb1','1')}catch{}
-    root.classList.remove('welcome');gate.style.opacity='0';
-    setTimeout(()=>{gate.remove();document.dispatchEvent(new Event('wc-intro-end'))},820)
-  }
-  addEventListener('message',e=>{
-    if(done||e.source!==frame.contentWindow)return;
-    if(e.data==='lit'){gate.classList.add('lit')}
-    if(e.data==='end')finish()
-  });
-  frame.onerror=finish;
-  document.body.append(gate);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')finish()})
+  document.body.insertAdjacentHTML('beforeend',`<div id="wc-gate" aria-label="웰콘"><canvas></canvas></div>`);
+ const gate=document.getElementById('wc-gate');
+ try{sessionStorage.setItem('wcRail03','1')}catch{}
+ setTimeout(()=>{
+ root.classList.remove('welcome');gate.style.opacity='0';gate.style.pointerEvents='none';
+ setTimeout(()=>{gate.remove();document.dispatchEvent(new Event('wc-intro-end'))},1010)
+ },2990);
+const canvas=gate.firstChild,ctx=canvas.getContext('2d'),start=performance.now();
+const parts=[[[47,0],[56,0],[56,115],[47,115]],[[15,32],[24,25],[24,76],[15,69]],[[31,18],[40,10],[40,90],[31,82]],[[47,0],[0,39],[0,76],[47,115],[47,104],[8,72],[8,43],[47,10]],[[56,0],[60,0],[106,39],[106,76],[60,115],[56,115],[56,105],[98,72],[98,43],[56,9]],[[63,24],[90,46],[90,52],[98,52],[98,61],[90,61],[90,68],[63,91]]];
+const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+function path(ps,fill,line,width=.5){
+ ctx.beginPath();ps.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();
+ if(fill){ctx.fillStyle=fill;ctx.fill()}
+ if(line){ctx.lineWidth=width;ctx.strokeStyle=line;ctx.stroke()}
+}
+function grad(x,y,u,v,...colors){let g=ctx.createLinearGradient(x,y,u,v);colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));return g}
+function draw(now){
+ const t=(now-start)/1000;if(t>4.05||!gate.isConnected)return;
+ const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,1.7),s=Math.min(w*.92,h*.78);
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+ const a=ease(t/2.32),b=ease((t-.78)/1.64),exit=ease((t-2.64)/1.36),red=ease((t-1.95)/.78);
+ ctx.setTransform(d,0,0,d,w*d/2,h*d/2);ctx.clearRect(-w/2,-h/2,w,h);
+ ctx.globalAlpha=ease(t/.32);const k=s/340;ctx.scale(k,k);
+ const yaw=-.27*Math.sin(a*Math.PI)-.08*b+.22*exit,roll=-.25*(1-b)+.045*b+.22*exit,tilt=.19*(1-b)-.06;
+ const D=430/(1+2.6*(1-a)+.87*exit);
+ function project(x,y,z){
+ let X=x*Math.cos(yaw)-z*Math.sin(yaw),Z=z*Math.cos(yaw)+x*Math.sin(yaw),Y=y*Math.cos(tilt)-Z*Math.sin(tilt);
+ let f=390/Math.max(17,D-Z*Math.cos(tilt)-y*Math.sin(tilt));
+ return [(X*Math.cos(roll)-Y*Math.sin(roll))*f,(Y*Math.cos(roll)+X*Math.sin(roll))*f]
+ }
+ function glass(front){
+ ctx.save();ctx.globalAlpha=ease((t-1.05)/1.19);
+ const edge=grad(-137,-128,115,138,'#fefeff','#acbac8','#ffffff','#879bac','#fff','#b7c3ce','#fff');
+ for(let j=0;j<7;j++){
+ const z=(front?1:-1)*(61+j*4),r=127-24*(1-Math.sqrt(1-j*j/36)),p=[];
+ for(let i=0;i<144;i++){const q=i*Math.PI/72,F=x=>r*Math.sign(x)*Math.abs(x)**.41;p.push(project(F(Math.cos(q)),F(Math.sin(q)),z))}
+ const shift=(t-2.24)*235;
+ path(p,j===6?front?grad(shift-180,-80,shift+180,80,'#bbcfe021','#ffffff19','#ffffffae','#ffffff08','#7b99ad1f'):grad(-110,-120,105,117,'#f8fcff','#c3ceda99','#ffffff','#b2bbc688'):null,edge,j===6?1.65:.45)
+ }
+ ctx.restore()
+ }
+ glass(false);
+ let faces=[],caps=[];
+ parts.forEach((poly,i)=>{
+ const v=ease((t-.28-i*.056)/1.74),dx=[-1,-1,-1,-1,1,1][i]*(1-v)*(i===0?20:48),dy=[-34,28,-24,-32,28,-34][i]*(1-v);
+ const z=9+(1-v)*(53-i*7),back=-38-570*(1-v);
+ const p=poly.map(([x,y])=>[x-53+dx,y-57.5+dy]);
+ const front=p.map(q=>project(...q,z)),end=p.map(q=>project(...q,back));
+ p.forEach(([x,y],j)=>{
+ const n=(j+1)%p.length,m=front[j],l=end[j],light=Math.abs(p[n][0]-x)>3;
+ faces.push([z+x*yaw+y*tilt,[l,end[n],front[n],m],grad(...l,...m,...(light?['#778491','#fff','#b4bdc5','#f4f5f6','#959fa8']:['#293644','#b1bdc7','#596571','#c2cbd2','#59636e'])),i===0&&j===1]);
+ });
+ caps.push(front)
+ });
+ ctx.save();ctx.globalAlpha*=1-ease((t-2.81)/.83);
+ faces.sort((x,y)=>x[0]-y[0]).forEach(([,p,g,line])=>{path(p,g,'#ffffff99',.55);if(line)path([p[0],p[3]],null,'#ed162b',1.7)});
+ const metal=grad(-80,-74,65,78,'#59636c','#d9dfe4','#848f99','#eef1f3','#6e7b85');
+ caps.forEach(p=>{path(p,metal,'#fff',.55);path(p,'rgba(235,19,39,'+red+')')});
+ ctx.restore();glass(true);requestAnimationFrame(draw)
+}
+requestAnimationFrame(draw);
+
 })();
 </script><script>
 (()=>{
