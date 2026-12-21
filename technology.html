@@ -625,7 +625,20 @@ main h1.product-matched-title {
 <style id="wellcon-page-title-layout">
 @media (max-width:768px) { main h1.product-matched-title { --wellcon-tech-title-size: 26px; } }
 </style>
-</head><body><header class="site-header">
+<style>
+main#techfull{position:relative;isolation:isolate;background:#010610!important;color:#000!important;overflow:hidden;padding:0!important}
+#digital{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+#techfull>.section{box-sizing:border-box;position:relative;z-index:1;min-height:100vh!important;min-height:100svh!important;background:linear-gradient(180deg,#000713b8,transparent 60%),linear-gradient(90deg,#00071399,transparent 60%)!important;color:#000!important}
+#techfull .container{background:transparent!important}
+#techfull .container>div{border-color:#ffffff80!important;background:#ffffffdb;backdrop-filter:blur(5px)}
+body,body *,body *::before,body *::after{text-shadow:none!important}
+#techfull *{color:#000!important}
+#techfull h1.product-matched-title{color:#fff!important}
+#techfull a[download]{padding-inline:20px!important;border-color:#ffffff40!important}
+#techfull a[download]:hover{background:#ffffff94}
+#halt{position:absolute;bottom:24px;right:4%;width:40px;height:40px;border:1px solid #ffffff70;background:#ffffffdc;color:#000;cursor:pointer;border-radius:50%;z-index:3;padding:0}
+@media(max-width:700px){#techfull>.section{padding-top:110px!important}#techfull a[download]{font-size:12px;gap:10px!important;padding:18px 10px!important}#techfull strong{font-size:16px!important;word-break:keep-all}}
+</style></head><body><header class="site-header">
   <a class="brand brand-logo" href="index.html" aria-label="웰콘 홈"><img src="assets/wellcon-logo.png" alt="WELLCON 웰콘 로고"></a>
   <nav class="desktop-nav" aria-label="주요 메뉴"><a href="company.html">회사소개</a><div class="product-menu-wrap">
 <a href="bridge-railing.html">제품소개</a>
@@ -676,7 +689,7 @@ main h1.product-matched-title {
       <a href="quote.html">견적문의</a>
     </div>
 </header>
-<main>
+<main id="techfull"><canvas id="digital" aria-hidden="true"></canvas><button type="button" id="halt" aria-label="배경 일시정지">Ⅱ</button>
 <section class="section" style="padding-top:150px;min-height:72vh">
 <div class="container">
 
@@ -698,4 +711,101 @@ style="display:flex;align-items:center;justify-content:space-between;gap:24px;pa
 
 
 <script src="mobile-nav.js"></script>
-</body></html>
+<script>(()=>{
+const el=document.querySelector('#digital'),btn=document.querySelector('#halt'),g=el.getContext('2d'),pi=Math.PI,S=Math.sin,C=Math.cos;
+let seed=314,r=()=> (seed=seed*16807%2147483647)/2147483647;
+function layer(w,h,x,y,fn){
+ const c=document.createElement('canvas');c.width=w*1.5;c.height=h*1.5;
+ const a=c.getContext('2d');a.scale(1.5,1.5);a.translate(-x,-y);fn(a);
+ return ()=>g.drawImage(c,x,y,w,h)
+}
+function path(a,p,col,alpha,w=1,fill=false){
+ a.beginPath();for(let q of p)a.lineTo(...q);a.globalAlpha=alpha;a.strokeStyle=a.fillStyle=col;a.lineWidth=w;fill?a.fill():a.stroke()
+}
+const blue='#56baff',ice='#a3edff',white='#edffff',seq=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n))
+function halo(a,x,y,w,h,alpha){
+ a.save();a.translate(x,y);a.scale(w,h);let f=a.createRadialGradient(0,0,0,0,0,1);f.addColorStop(0,'#379bfc');f.addColorStop(1,'rgba(10,88,190,0)');a.fillStyle=f;a.globalAlpha=alpha;a.fillRect(-1,-1,2,2);a.restore()
+}
+const room=layer(2400,1000,-1200,-500,a=>{
+ a.fillStyle='#010610';a.fillRect(-1200,-500,2400,1000)
+ halo(a,0,100,1020,720,.32)
+ for(let d of [-1,1]){
+ for(let j=0;j<19;j++){
+ let x=245*1.103**j,X=x*1.103,y=105-x*.86,Y=105-X*.86
+ let p=(u,v)=>[d*(x+(X-x)*u),y+(Y-y)*u+v*(x+(X-x)*u)*1.46]
+ path(a,[p(0,0),p(1,0),p(1,1),p(0,1)],'#020b17',.95,1,true)
+ path(a,[p(0,1),p(0,0),p(1,0),p(1,1)],'#284b70',.54,x*.009)
+ for(let k=1;k<53;k++){
+ path(a,[p(.06,k/54),p(.94,k/54)],'#1a3d56',.5,.8)
+ for(let m=0;m<5;m++)if(r()<.53)path(a,[p(.11+m*.16,k/54),p(.17+m*.16,k/54)],r()<.96?ice:white,r()*.68,x*.003)
+ }}
+ for(let j=0;j<9;j++){
+ let y=82*1.31**j
+ for(let k of [.47,1.12,1.8])path(a,[[d*k*y,-y],[d*(k+.12)*y,-y],[d*(k+.12)*y*1.23,-y*1.23],[d*k*y*1.23,-y*1.23]],ice,.48,1,true)
+ }
+ }
+ halo(a,0,335,1040,155,.32)
+ for(let j=0;j<520;j++){
+ let x=(r()-.5)*2300
+ path(a,[[x*.25,243],[x,500]],blue,r()*.13,r()*7)
+ }
+ for(let j=0;j<3600;j++){let x=r()*1900-950,y=r()*900-450;a.fillStyle=ice;a.globalAlpha=r()*.42;a.fillRect(x,y,r()*2,1)}
+})
+const book=layer(920,670,-460,-360,a=>{
+ for(let d of [-1,1]){
+ function P(u,v,k=0){return [d*(u*(296+62*v+k*39)), -141+389*v-(79-30*v)*(1-Math.exp(-6*u))+23*u*u+36*k]}
+ for(let k=12;k>=0;k--){
+ let t=k/12,p=[...seq(60,u=>P(u,0,t)),...seq(60,u=>P(1-u,1,t)),P(0,0,t)]
+ path(a,p,'#063568',.13,1,true);path(a,p,k%4?blue:ice,.42,k%4?.8:2.4)
+ }
+ for(let i=0;i<4500;i++){
+ let u=r(),v=r(),q=P(u,v)
+ if(i%3===0)q=P(u,i%2,r());else if(i%3===1)q=P(1,v,r())
+ a.globalAlpha=r()*.8;a.fillStyle=ice;a.fillRect(q[0]+r()*10-5,q[1]+r()*10-5,r()*2,1.3)
+ }
+ for(let i=0;i<37;i++)path(a,seq(32,u=>P(u,i/36)),blue,.15,.7)
+ a.font='6px monospace';a.fillStyle=ice
+ for(let j=0;j<59;j++)for(let col=0;col<3;col++){
+ let n=6+Math.floor(r()*17)
+ for(let m=0;m<n;m++){
+ let u=.07+col*.30+.012*(d>0?m:21-m),v=.06+j*.0152
+ let [x,y]=P(u,v),q=P(u+.01,v)
+ a.save();a.translate(x,y);a.rotate(Math.atan((q[1]-y)/(q[0]-x)));a.globalAlpha=.32+r()*.6;a.fillText('018F2B0E64A975DC'[Math.floor(r()*16)],0,0);a.restore()
+ }}
+ for(let i=0;i<60;i++)path(a,seq(22,v=>P(r()*.018,v)),ice,.18,.75)
+ }
+ halo(a,0,75,68,290,.64)
+ path(a,[[0,-140],[0,248]],white,1,3)
+})
+const trails=seq(109,()=>[r()>.5?1:-1,70+r()*163,r(),r()]),dust=seq(420,()=>[r()*2-1,r(),r(),r()])
+function draw(t){
+ let W=el.width,H=el.height,z=Math.min(H/790,W/790)*(1+.125*(1-C(t))*.5)
+ g.setTransform(1,0,0,1,0,0);g.fillStyle='#010610';g.globalAlpha=1;g.fillRect(0,0,W,H)
+ g.setTransform(z,0,0,z,W*.5,H*(W<H?.58:.535));g.save();g.scale(Math.max(1,W/z/2300),Math.max(1,H/z/840));room();g.restore()
+ g.globalCompositeOperation='lighter'
+ for(let [d,x,f,h] of trails){
+ let p=u=>[d*(x+u**5*(300+500*h)),180+155*(1-(1-u)**5)+120*u**6]
+ path(g,seq(34,p),blue,.17,.9)
+ let u=(f+1-t/pi%1)%1;path(g,seq(5,v=>p(u+v*.06)),ice,.65,1.5)
+ }
+ g.globalCompositeOperation='source-over';g.globalAlpha=1;book();g.globalCompositeOperation='lighter'
+ for(let [x,y,f,h] of dust){
+ let u=(y+t/pi*(1+Math.floor(h*2)))%1
+ let X=x*(35+f*270)*(1-u*.5),Y=150-u*760
+ path(g,[[X,Y],[X*1.035,Y-4-h**5*60]],ice,.55*h*(1-u),.45+f*2)
+ }
+ for(let j=0;j<42;j++){
+ let p=v=>{let u=v*pi*2+t*(1+j%3)+j*8,R=92+52*S(j*1.71+t)+15*C(u*2+j);return [R*C(u),74+R*S(u)*.43+66*S(j*2.2+t+v*2*pi)]}
+ path(g,seq(88,p),ice,.23,.85)
+ path(g,seq(8,v=>p(v*.052)),white,.66,1.3)
+ }
+ halo(g,0,80,195,175,.28);halo(g,0,-100,38,430,.47)
+ g.globalCompositeOperation='source-over';g.globalAlpha=1
+}
+let stop=matchMedia('(prefers-reduced-motion: reduce)').matches,ms=1500,prev=0,id;
+function frame(now){if(now-prev>=32){ms+=Math.min(90,now-prev);prev=now;draw(ms%8000*pi/4000)}id=requestAnimationFrame(frame)}
+function sync(){cancelAnimationFrame(id);btn.textContent=stop?'▶':'Ⅱ';btn.setAttribute('aria-label',stop?'배경 재생':'배경 일시정지');if(!stop&&!document.hidden)id=requestAnimationFrame(frame)}
+function resize(){let d=Math.min(devicePixelRatio,1920/el.clientWidth,1500/el.clientHeight);el.width=Math.round(el.clientWidth*d);el.height=Math.round(el.clientHeight*d);draw(ms%8000*pi/4000)}
+btn.onclick=()=>{stop=!stop;sync()};document.addEventListener('visibilitychange',sync);new ResizeObserver(resize).observe(el);resize();sync()
+})();
+</script></body></html>
